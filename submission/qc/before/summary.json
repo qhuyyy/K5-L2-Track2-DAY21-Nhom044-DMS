@@ -1,0 +1,106 @@
+{
+  "note": "Automatic flags are review requests, not confirmed label errors. Confirmed errors require reviewer decisions.",
+  "meta": {
+    "rules": [
+      "ADAPTER_WARNING",
+      "BAD_FRAME_MAP",
+      "BAD_GROUP",
+      "DELETED_FRAME",
+      "DUPLICATE_POINT_ID",
+      "EVENT_DURATION",
+      "EVENT_OVERLAP",
+      "EVENT_RANGE",
+      "EVENT_STATE_CONFLICT",
+      "EVENT_UNKNOWN",
+      "EXPORT_CONFLICT",
+      "EXPORT_COVERAGE",
+      "EYE_AGGREGATE_MISMATCH",
+      "INVALID_COORD",
+      "MISSING_DRIVER",
+      "MISSING_FIELD",
+      "MISSING_POINT_ID",
+      "MULTIPLE_DRIVER",
+      "NO_PERMISSION",
+      "OUTSIDE_REASON",
+      "OUT_OF_FRAME_VISIBLE",
+      "REVIEW_FLAG",
+      "SCHEMA_ENUM",
+      "UNKNOWN_NO_REASON",
+      "VISIBILITY_MIN"
+    ],
+    "guideline_version": "dms-lab-v1.1",
+    "annotation_version": "25aa6c16d9b6,51cfc6b66ad8,7588837a4d96,a719394fa020,ee16e3137d18,fcd28b570196",
+    "by_modality": {
+      "simulated_gray": 5,
+      "synthetic_rgb": 2,
+      "n/a": 8
+    },
+    "by_scenario": {
+      "distraction": 5,
+      "fatigue": 1,
+      "n/a": 8,
+      "occlusion": 1
+    },
+    "by_annotator": "n/a (set annotator_id in assignments.csv)"
+  },
+  "units_checked": {
+    "clips": 3,
+    "state_frames": 1440,
+    "state_frames_visible": 1440,
+    "state_frames_unknown_any": 38,
+    "events": 5,
+    "events_confirmed": 3,
+    "events_pending": 1,
+    "landmark_images": 12,
+    "landmark_faces": 12,
+    "landmark_points": 600
+  },
+  "flags_total": 15,
+  "by_severity": {
+    "blocker": 0,
+    "error": 6,
+    "review": 9
+  },
+  "by_rule": {
+    "BAD_GROUP": 4,
+    "EVENT_DURATION": 2,
+    "EVENT_STATE_CONFLICT": 1,
+    "VISIBILITY_MIN": 8
+  },
+  "by_rule_severity": {
+    "BAD_GROUP": {
+      "error": 4
+    },
+    "EVENT_DURATION": {
+      "review": 1,
+      "error": 1
+    },
+    "EVENT_STATE_CONFLICT": {
+      "error": 1
+    },
+    "VISIBILITY_MIN": {
+      "review": 8
+    }
+  },
+  "by_clip": {
+    "g01-c1": 1,
+    "g01-c1r": 3,
+    "g01-c2": 5,
+    "g01-c2r": 5,
+    "g01-c3": 1
+  },
+  "by_modality": {
+    "simulated_gray": 5,
+    "synthetic_rgb": 2,
+    "n/a": 8
+  },
+  "by_scenario": {
+    "distraction": 5,
+    "fatigue": 1,
+    "n/a": 8,
+    "occlusion": 1
+  },
+  "confirmed_errors": 0,
+  "blockers": 0,
+  "accuracy": "not_evaluated"
+}

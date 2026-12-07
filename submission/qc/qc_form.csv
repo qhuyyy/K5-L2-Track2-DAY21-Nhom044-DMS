@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g01-c1,,pass,,"states after c1: enum hợp lệ, 0 SCHEMA_ENUM; 480/480 frame observed",M5,2026-12-07,68483fe04394
+A,A2,g01-c1,,pass,,"eye open/half/closed; compare với M4 (-r2) 480 frame: eye_left/eye_right agreement 1.0, kappa 1.0",M5,2026-12-07,68483fe04394
+A,A3,g01-c1,,n/a,,c1 không có review_reason glasses/mask; không có frame bị che,M5,2026-12-07,68483fe04394
+A,A4,g01-c1,,pass,,"manifest ghi modality synthetic_rgb (clip tổng hợp RGB), không gán NIR",M5,2026-12-07,68483fe04394
+A,A5,g01-c1,,pass,,"review_reason asymmetric 140–147 (8 frame, eye=unknown) và partial_event 468–479; can_review=true 20 frame",M5,2026-12-07,68483fe04394
+A,A6,g01-c1,,pass,,"3 ảnh f24/f143/f292: face box + 7 cụm cùng group (5/6/7), đủ 50 ID; 0 BAD_GROUP/MISSING_POINT_ID",M5,2026-12-07,68483fe04394
+A,A7,g01-c1,,pass,,"compare với M4: landmark 0 lỗi/150 điểm, NME 0.0039",M5,2026-12-07,68483fe04394
+A,A8,g01-c1,,pass,,"driver_id drv-g01, face_uid g01-c1-drv, role driver; dữ liệu từ gói lớp day21-g01",M5,2026-12-07,68483fe04394
+B,B1,g01-c1,,pass,,3 event nằm trong 0–479; 0 EVENT_RANGE,M5,2026-12-07,68483fe04394
+B,B2,g01-c1,,pass,EVENT_DURATION-af1e991e14,eyes_closed 18–33 và 278–293 đủ 16 frame; 468–479 (12 frame) là partial ở cuối clip → false_positive,M5,2026-12-07,68483fe04394
+B,B3,g01-c1,,pass,,"compare với M4: events TP=2 FP=0 FN=0, F1 1.0 (biên trùng khớp)",M5,2026-12-07,68483fe04394
+B,B4,g01-c1,,pass,,không thiếu/thừa event; mouth=yawn 29 frame < 30 nên không tạo yawn_event (đúng),M5,2026-12-07,68483fe04394
+B,B5,g01-c1,,pass,,"0 EVENT_OVERLAP; export lượt after đọc được, 0 EXPORT_CONFLICT",M5,2026-12-07,68483fe04394
+B,B6,g01-c1,,pass,EVENT_DURATION-af1e991e14,"partial_end=1 cho event 468–479, status pending; unknown 140–147 có reason asymmetric",M5,2026-12-07,68483fe04394
+B,B7,g01-c1,,pass,,"events.csv sinh từ export sha 51cfc6b66ad8, guideline dms-lab-v1.1",M5,2026-12-07,68483fe04394
+A,A6,g01-c1r,,pass,VISIBILITY_MIN-158a07e797,group 8 đủ 7 cụm/50 ID; longmaytrai 0–4 occluded reason=none → M1 sửa thành visible (fixed),M5,2026-12-07,68483fe04394
+A,A7,g01-c1r,,pass,VISIBILITY_MIN-dc3e47d839;VISIBILITY_MIN-3b2676b20a,longmayphai/matphai occluded + pose do mặt quay nghiêng → false_positive; landmark c1 khớp M4,M5,2026-12-07,68483fe04394
+A,A8,g01-c1r,,pass,,"face_uid g01-c1r-drv, role driver; ảnh LaPa trong gói lớp, không phát tán",M5,2026-12-07,68483fe04394
+A,A1,g01-c2,,pass,,"states after c2: enum hợp lệ, 480/480 frame observed",M5,2026-12-07,68483fe04394
+A,A2,g01-c2,,pass,,eye open 470 / half 6 / closed 4; không có frame nhắm kéo dài,M5,2026-12-07,68483fe04394
+A,A3,g01-c2,,n/a,,c2 không có review_reason glasses/mask,M5,2026-12-07,68483fe04394
+A,A4,g01-c2,,pass,,"manifest ghi modality simulated_gray (ảnh xám mô phỏng), không gán là NIR/IR; nhãn không suy diễn đặc tính IR",M5,2026-12-07,68483fe04394
+A,A5,g01-c2,,pass,,"không có frame mơ hồ: review_reason none toàn clip, 0 UNKNOWN_NO_REASON",M5,2026-12-07,68483fe04394
+A,A6,g01-c2,,pass,BAD_GROUP-e3ed9adecb;BAD_GROUP-2ea820fea3;BAD_GROUP-d88390ad3c,"before: face box + 7 cụm chưa Group (group 0); after: group 2/3/4, đủ 50 ID (fixed)",M5,2026-12-07,68483fe04394
+A,A7,g01-c2,,pass,,0 INVALID_COORD/OUT_OF_FRAME_VISIBLE; c2 không có overlap nên không đo NME,M5,2026-12-07,68483fe04394
+A,A8,g01-c2,,pass,BAD_GROUP-e3ed9adecb;BAD_GROUP-2ea820fea3;BAD_GROUP-d88390ad3c,"after: face_uid g01-c2-drv, role driver cho cả 3 ảnh (before trống)",M5,2026-12-07,68483fe04394
+B,B1,g01-c2,,pass,,không còn event; 0 EVENT_RANGE,M5,2026-12-07,68483fe04394
+B,B2,g01-c2,,pass,EVENT_DURATION-7ea191f521,before: phone_event 20–30 (11 frame < 30); after: đã xoá (fixed),M5,2026-12-07,68483fe04394
+B,B3,g01-c2,,pass,,"gaze=phone 267–295 (29 frame) < 30 → phone_event false toàn đoạn, đúng",M5,2026-12-07,68483fe04394
+B,B4,g01-c2,,pass,EVENT_STATE_CONFLICT-ad26acd7d0,"before: event phone thừa ở 20–30 khi gaze=road; after: đã xoá, không thiếu event (fixed)",M5,2026-12-07,68483fe04394
+B,B5,g01-c2,,pass,,"0 EVENT_OVERLAP; export after lưu đúng (sha mới, phone_event=false 20–30)",M5,2026-12-07,68483fe04394
+B,B6,g01-c2,,n/a,,c2 không có unknown/partial/outside,M5,2026-12-07,68483fe04394
+B,B7,g01-c2,,pass,,"states/events lượt after sinh từ export mới của M2, guideline dms-lab-v1.1",M5,2026-12-07,68483fe04394
+A,A6,g01-c2r,,pass,BAD_GROUP-55c3e6bae9,"before: face box group 0, skeleton group 1; after: cùng group 5, đủ 50 ID (fixed)",M5,2026-12-07,68483fe04394
+A,A7,g01-c2r,,pass,VISIBILITY_MIN-8d6c540961;VISIBILITY_MIN-edbf9f6539;VISIBILITY_MIN-9d198ba5af;VISIBILITY_MIN-8a41e6a5a2,mắt + lông mày occluded + sunglasses (kính râm che) → false_positive; chấm vị trí ước lượng,M5,2026-12-07,68483fe04394
+A,A8,g01-c2r,,pass,BAD_GROUP-55c3e6bae9,role driver; face_uid còn trống (check không flag) — đề nghị M2 điền g01-c2r-drv,M5,2026-12-07,68483fe04394
+A,A1,g01-c3,,pass,,"states c3: enum hợp lệ, 480/480 frame observed",M5,2026-12-07,68483fe04394
+A,A2,g01-c3,,pass,,"eye closed 15 frame, half 4; nhắm 15 frame < 16 nên eyes_closed_event false (đúng)",M5,2026-12-07,68483fe04394
+A,A3,g01-c3,,pass,,"tay che: eye/mouth=occluded, gaze=unknown, không đoán trạng thái dưới vùng che",M5,2026-12-07,68483fe04394
+A,A4,g01-c3,,pass,,"manifest ghi modality synthetic_rgb, không gán NIR",M5,2026-12-07,68483fe04394
+A,A5,g01-c3,,pass,,"review_reason occlusion 107 frame, blur 9 frame; can_review=true 116 frame",M5,2026-12-07,68483fe04394
+A,A6,g01-c3,,pass,,"3 ảnh f95/f170/f217: cùng group (10/3/9), đủ 50 ID",M5,2026-12-07,68483fe04394
+A,A7,g01-c3,,pass,VISIBILITY_MIN-bac52473f4,"f170 mattrai occluded + hand, khớp đoạn che 164–177 trong video → false_positive",M5,2026-12-07,68483fe04394
+A,A8,g01-c3,,pass,,"face_uid g01-c3-drv, role driver",M5,2026-12-07,68483fe04394
+B,B1,g01-c3,,pass,,yawn 282–311 nằm trong clip,M5,2026-12-07,68483fe04394
+B,B2,g01-c3,,pass,,yawn 30 frame ≥ 30 → true; nhắm mắt 15 frame < 16 → không event,M5,2026-12-07,68483fe04394
+B,B3,g01-c3,,pass,,"yawn_event true từ 282, false từ 312 (end+1)",M5,2026-12-07,68483fe04394
+B,B4,g01-c3,,pass,,không thiếu/thừa event,M5,2026-12-07,68483fe04394
+B,B5,g01-c3,,pass,,0 EVENT_OVERLAP; export task-level đọc được,M5,2026-12-07,68483fe04394
+B,B6,g01-c3,,pass,,"event = unknown khi bị che (yawn 63, eyes_closed 44, phone 30 frame), có review_reason",M5,2026-12-07,68483fe04394
+B,B7,g01-c3,,pass,,"events.csv sinh từ export sha fcd28b570196, guideline dms-lab-v1.1",M5,2026-12-07,68483fe04394
+A,A6,g01-c3r,,pass,,"group 7, đủ 7 cụm/50 ID; 0 flag",M5,2026-12-07,68483fe04394
+A,A7,g01-c3r,,pass,,0 INVALID_COORD/VISIBILITY_MIN,M5,2026-12-07,68483fe04394
+A,A8,g01-c3r,,pass,,"face_uid g01-c3r-drv, role driver; ảnh LaPa trong gói lớp",M5,2026-12-07,68483fe04394
